@@ -13,9 +13,9 @@ Unlike typical python lists, this structure keeps the hierarchial nature of LISP
 
 A LISP list is made up of atoms (signle values, like `A`, `B`) or nested lists, represented using parentheses. For example:
 
-    ```
-    (A (B C) D (F (G)))
-    ```
+```
+(A (B C) D (F (G)))
+```
 The structure of this example can be explained as below:
 - `A` is the first top-level node.
 - `D` as the other top-level node ant it is a sibling to `A`.
@@ -66,68 +66,68 @@ Represents the full LISP list structure.
     - `_parse(lisp)`: parses a LISP string into the linked list structure.
 
 - **Initialization:**
-    ```Python
-    lisp = LISP() # Empty list
-    lisp = LISP("(A(B C)D(F(G)))") # Parse from string
-    ```
+```Python
+lisp = LISP() # Empty list
+lisp = LISP("(A(B C)D(F(G)))") # Parse from string
+```
 
 ## Usage Examples 
 ### Creating and Showing a LISP List
 
-    ```Python
-    lisp = LISP()
-    lisp.AddNode("A")
-    lisp.AddNode("B")
-    lisp.AddNode("C", as_child=True)
-    lisp.AddNode("D", as_child=True)
-    lisp.AddNode("F", path=[1,1], as_child=True)
+```Python
+lisp = LISP()
+lisp.AddNode("A")
+lisp.AddNode("B")
+lisp.AddNode("C", as_child=True)
+lisp.AddNode("D", as_child=True)
+lisp.AddNode("F", path=[1,1], as_child=True)
 
-    lisp.Show(mode="lisp")
-    # Output: (A B (C D (F)))
+lisp.Show(mode="lisp")
+# Output: (A B (C D (F)))
 
-    lisp.Show(mode="arrow")
-    # Output:
-    # ┌── A
-    # └── B
-    #     ├── C
-    #     └── D
-    #         └── F
-    ```
+lisp.Show(mode="arrow")
+# Output:
+# ┌── A
+# └── B
+#     ├── C
+#     └── D
+#         └── F
+```
 
 ### Searching and Modifying Nodes
 
-    ```Python
-    node = lisp.Search([1, 1]) # path to D
-    print(node.get()) # 'D'
+```Python
+node = lisp.Search([1, 1]) # path to D
+print(node.get()) # 'D'
 
-    lisp.AddNode("G", path=[1, 1], as_child=True) # Add G as child of D
-    lisp.RemoveNode([1, 1, 0]) # Remove first child of D
-    lisp.Show(mode="arrow")
-    # Output:
-    # ┌── A
-    # └── B
-    #     ├── C
-    #     └── D
-    #         └── G
-    ```
+lisp.AddNode("G", path=[1, 1], as_child=True) # Add G as child of D
+lisp.RemoveNode([1, 1, 0]) # Remove first child of D
+lisp.Show(mode="arrow")
+# Output:
+# ┌── A
+# └── B
+#     ├── C
+#     └── D
+#         └── G
+```
 
 ### Parsing from a LISP String
 
-    ```Python
-    lisp_string = "(A(C D) F (G (J)) D)"
-    parser = LISP(lisp_string)
-    parser.Show()
-    # Output: (A (C D) F (G (J)) D)
-    parser.Show(mode="arrow")
-    # Output:
-    # ┌── A
-    # │   ├── C
-    # │   └── D
-    # ├── F
-    # │   └── G
-    # │       └── J
-    # └── D
-    ```
+```Python
+lisp_string = "(A(C D) F (G (J)) D)"
+parser = LISP(lisp_string)
+parser.Show()
+# Output: (A (C D) F (G (J)) D)
+parser.Show(mode="arrow")
+# Output:
+# ┌── A
+# │   ├── C
+# │   └── D
+# ├── F
+# │   └── G
+# │       └── J
+# └── D
+```
 
 ## Design Decisions
 - Children are stored as a linked list starting from the first child. Siblings are linked via `_next`.
